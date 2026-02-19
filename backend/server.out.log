@@ -1,0 +1,20 @@
+[GIN-debug] [WARNING] Creating an Engine instance with the Logger and Recovery middleware already attached.
+
+[GIN-debug] [WARNING] Running in "debug" mode. Switch to "release" mode in production.
+ - using env:	export GIN_MODE=release
+ - using code:	gin.SetMode(gin.ReleaseMode)
+
+[GIN-debug] GET    /api/v1/cards             --> marketlegends/handlers.GetCards (4 handlers)
+[GIN-debug] GET    /api/v1/cards/:id         --> marketlegends/handlers.GetCard (4 handlers)
+[GIN-debug] GET    /api/v1/market-env        --> marketlegends/handlers.GetMarketEnv (4 handlers)
+[GIN-debug] POST   /api/v1/battle/start      --> marketlegends/handlers.StartBattle (4 handlers)
+[GIN-debug] POST   /api/v1/battle/action     --> marketlegends/handlers.BattleAction (4 handlers)
+[GIN-debug] GET    /api/v1/battle/:id        --> marketlegends/handlers.GetBattle (4 handlers)
+[GIN-debug] [WARNING] You trusted all proxies, this is NOT safe. We recommend you to set a value.
+Please check https://pkg.go.dev/github.com/gin-gonic/gin#readme-don-t-trust-all-proxies for details.
+[GIN-debug] Listening and serving HTTP on :8080
+[GIN] 2026/02/19 - 13:08:32 | 200 |            0s |       127.0.0.1 | GET      "/api/v1/cards"
+[GIN] 2026/02/19 - 13:08:32 | 200 |            0s |       127.0.0.1 | GET      "/api/v1/market-env"
+[GIN] 2026/02/19 - 13:08:32 | 200 |      4.3584ms |       127.0.0.1 | POST     "/api/v1/battle/start"
+[GIN] 2026/02/19 - 13:08:32 | 200 |       893.4µs |       127.0.0.1 | POST     "/api/v1/battle/action"
+[GIN] 2026/02/19 - 13:08:32 | 200 |            0s |       127.0.0.1 | GET      "/api/v1/battle/battle_1771474112814612300"

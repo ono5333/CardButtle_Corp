@@ -1,0 +1,1418 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Market Legends - UI Mockup</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;700;900&family=Bebas+Neue&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --gold: #FFD700;
+    --gold-dark: #B8860B;
+    --navy: #0a0f2e;
+    --navy-mid: #111836;
+    --navy-light: #1a2550;
+    --cyan: #00e5ff;
+    --cyan-dim: #00a8bb;
+    --red: #ff3860;
+    --green: #00e676;
+    --text: #e8eaf6;
+    --text-dim: #7986cb;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: #050810;
+    font-family: 'Noto Sans JP', sans-serif;
+    color: var(--text);
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* ナビゲーション */
+  .nav {
+    display: flex;
+    gap: 6px;
+    padding: 12px 16px;
+    background: rgba(10,15,46,0.95);
+    border-bottom: 1px solid rgba(255,215,0,0.2);
+    flex-wrap: wrap;
+    z-index: 100;
+  }
+
+  .nav-btn {
+    padding: 6px 14px;
+    border: 1px solid rgba(255,215,0,0.3);
+    background: transparent;
+    color: var(--text-dim);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 11px;
+    cursor: pointer;
+    border-radius: 3px;
+    transition: all 0.2s;
+    letter-spacing: 0.5px;
+  }
+
+  .nav-btn:hover, .nav-btn.active {
+    background: var(--gold);
+    color: var(--navy);
+    border-color: var(--gold);
+    font-weight: 700;
+  }
+
+  /* スクリーンコンテナ */
+  .screen-container {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .screen {
+    position: absolute;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    overflow-y: auto;
+  }
+
+  .screen.active { display: flex; }
+
+  /* ========== タイトル画面 ========== */
+  #screen-title {
+    background: var(--navy);
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .title-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse at 30% 50%, rgba(0,229,255,0.08) 0%, transparent 60%),
+      radial-gradient(ellipse at 70% 30%, rgba(255,215,0,0.06) 0%, transparent 50%),
+      repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(255,215,0,0.02) 60px, rgba(255,215,0,0.02) 61px),
+      repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(0,229,255,0.02) 60px, rgba(0,229,255,0.02) 61px);
+  }
+
+  .title-content {
+    position: relative;
+    text-align: center;
+    z-index: 1;
+  }
+
+  .title-sub {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    letter-spacing: 8px;
+    color: var(--cyan);
+    margin-bottom: 16px;
+    opacity: 0.8;
+  }
+
+  .title-main {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 88px;
+    letter-spacing: 6px;
+    line-height: 1;
+    background: linear-gradient(180deg, #fff 0%, var(--gold) 50%, var(--gold-dark) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    text-shadow: none;
+    filter: drop-shadow(0 0 30px rgba(255,215,0,0.4));
+  }
+
+  .title-tagline {
+    font-size: 13px;
+    color: var(--text-dim);
+    letter-spacing: 3px;
+    margin-top: 8px;
+    margin-bottom: 48px;
+  }
+
+  .title-btn {
+    display: block;
+    width: 220px;
+    margin: 0 auto 12px;
+    padding: 16px;
+    border: none;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border-radius: 2px;
+    transition: all 0.2s;
+    font-weight: 700;
+  }
+
+  .title-btn-primary {
+    background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+    color: var(--navy);
+    box-shadow: 0 0 20px rgba(255,215,0,0.4);
+  }
+
+  .title-btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(255,215,0,0.6);
+  }
+
+  .title-btn-secondary {
+    background: transparent;
+    color: var(--text-dim);
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .title-version {
+    position: absolute;
+    bottom: 16px;
+    right: 16px;
+    font-size: 10px;
+    color: rgba(255,255,255,0.2);
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  /* ========== ホーム画面 ========== */
+  #screen-home {
+    background: var(--navy);
+  }
+
+  .home-header {
+    padding: 16px 20px;
+    background: var(--navy-mid);
+    border-bottom: 1px solid rgba(255,215,0,0.15);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .home-logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 28px;
+    letter-spacing: 3px;
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .home-resources {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+  }
+
+  .resource {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+  }
+
+  .resource-icon { font-size: 16px; }
+  .resource-val { font-weight: 700; color: var(--gold); }
+
+  .home-player {
+    padding: 16px 20px;
+    background: var(--navy-mid);
+    margin: 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(255,215,0,0.1);
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+
+  .player-avatar {
+    width: 52px; height: 52px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--cyan-dim), var(--navy-light));
+    border: 2px solid var(--gold);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 24px;
+  }
+
+  .player-info { flex: 1; }
+  .player-name { font-size: 16px; font-weight: 700; }
+  .player-rank { font-size: 11px; color: var(--gold); font-family: 'Orbitron', sans-serif; letter-spacing: 1px; }
+
+  .player-exp-bar {
+    margin-top: 6px;
+    height: 4px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 2px;
+    overflow: hidden;
+  }
+
+  .player-exp-fill {
+    height: 100%;
+    width: 65%;
+    background: linear-gradient(90deg, var(--cyan), var(--gold));
+    border-radius: 2px;
+  }
+
+  .event-banner {
+    margin: 0 12px 12px;
+    padding: 14px 16px;
+    background: linear-gradient(135deg, rgba(255,56,96,0.2), rgba(255,56,96,0.05));
+    border: 1px solid rgba(255,56,96,0.4);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .event-label {
+    font-size: 10px;
+    color: var(--red);
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 2px;
+    margin-bottom: 4px;
+  }
+
+  .event-title { font-size: 14px; font-weight: 700; }
+  .event-time { font-size: 11px; color: var(--text-dim); }
+
+  .event-badge {
+    background: var(--red);
+    color: white;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 20px;
+  }
+
+  .home-menu {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+    padding: 0 12px 12px;
+  }
+
+  .menu-card {
+    background: var(--navy-mid);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 8px;
+    padding: 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .menu-card:hover {
+    border-color: var(--gold);
+    transform: translateY(-2px);
+  }
+
+  .menu-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+  }
+
+  .menu-card.story::before { background: linear-gradient(90deg, var(--cyan), transparent); }
+  .menu-card.raid::before { background: linear-gradient(90deg, var(--red), transparent); }
+  .menu-card.gacha::before { background: linear-gradient(90deg, var(--gold), transparent); }
+  .menu-card.deck::before { background: linear-gradient(90deg, var(--green), transparent); }
+
+  .menu-icon { font-size: 32px; margin-bottom: 8px; }
+  .menu-name { font-size: 15px; font-weight: 700; margin-bottom: 4px; }
+  .menu-desc { font-size: 11px; color: var(--text-dim); line-height: 1.4; }
+  .menu-new {
+    position: absolute;
+    top: 10px; right: 10px;
+    background: var(--red);
+    color: white;
+    font-size: 9px;
+    font-weight: 700;
+    padding: 2px 6px;
+    border-radius: 10px;
+  }
+
+  /* ========== デッキ編成画面 ========== */
+  #screen-deck {
+    background: var(--navy);
+  }
+
+  .page-header {
+    padding: 14px 20px;
+    background: var(--navy-mid);
+    border-bottom: 1px solid rgba(255,215,0,0.15);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .back-btn {
+    background: transparent;
+    border: 1px solid rgba(255,255,255,0.15);
+    color: var(--text-dim);
+    padding: 6px 12px;
+    font-size: 12px;
+    cursor: pointer;
+    border-radius: 3px;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+
+  .page-title {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    letter-spacing: 2px;
+    color: var(--gold);
+  }
+
+  .deck-slots {
+    padding: 12px;
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    background: rgba(0,0,0,0.3);
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+
+  .deck-slot {
+    flex-shrink: 0;
+    width: 80px;
+    height: 110px;
+    border: 2px dashed rgba(255,255,255,0.15);
+    border-radius: 6px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    color: var(--text-dim);
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .deck-slot.filled {
+    border: 2px solid rgba(255,215,0,0.4);
+    background: var(--navy-light);
+  }
+
+  .deck-slot-cost {
+    position: absolute;
+    bottom: 4px;
+    right: 4px;
+    font-size: 9px;
+    color: var(--gold);
+    font-family: 'Orbitron', sans-serif;
+  }
+
+  .deck-slot-rarity {
+    position: absolute;
+    top: 4px;
+    left: 4px;
+    font-size: 9px;
+    font-weight: 700;
+  }
+
+  .rarity-ssr { color: #ff9800; }
+  .rarity-sr { color: var(--cyan); }
+  .rarity-r { color: var(--green); }
+
+  .deck-slot-name { font-size: 10px; font-weight: 700; text-align: center; padding: 0 4px; }
+  .deck-slot-icon { font-size: 28px; margin-bottom: 4px; }
+
+  .cost-meter {
+    padding: 10px 16px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 12px;
+  }
+
+  .cost-label { color: var(--text-dim); }
+  .cost-bar {
+    flex: 1;
+    height: 6px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .cost-fill {
+    height: 100%;
+    width: 72%;
+    background: linear-gradient(90deg, var(--green), var(--gold));
+    border-radius: 3px;
+  }
+  .cost-val { font-weight: 700; color: var(--gold); font-size: 13px; }
+
+  .filter-bar {
+    display: flex;
+    gap: 6px;
+    padding: 10px 12px;
+    overflow-x: auto;
+  }
+
+  .filter-chip {
+    flex-shrink: 0;
+    padding: 5px 12px;
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 20px;
+    font-size: 11px;
+    color: var(--text-dim);
+    cursor: pointer;
+    background: transparent;
+    font-family: 'Noto Sans JP', sans-serif;
+    transition: all 0.2s;
+  }
+
+  .filter-chip.active {
+    background: var(--gold);
+    color: var(--navy);
+    border-color: var(--gold);
+    font-weight: 700;
+  }
+
+  .card-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    padding: 8px 12px;
+  }
+
+  .card-item {
+    background: var(--navy-mid);
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 8px;
+    padding: 12px 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+  }
+
+  .card-item:hover { border-color: var(--gold); }
+  .card-item.selected { border-color: var(--gold); background: rgba(255,215,0,0.08); }
+
+  .card-item-icon { font-size: 36px; margin-bottom: 6px; }
+  .card-item-name { font-size: 11px; font-weight: 700; margin-bottom: 2px; }
+  .card-item-type { font-size: 10px; color: var(--text-dim); margin-bottom: 6px; }
+
+  .card-stats {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+  }
+
+  .stat { text-align: center; }
+  .stat-val { font-weight: 700; color: var(--cyan); font-size: 12px; }
+  .stat-label { color: var(--text-dim); font-size: 9px; }
+
+  /* ========== バトル画面 ========== */
+  #screen-battle {
+    background: var(--navy);
+  }
+
+  .battle-header {
+    padding: 10px 16px;
+    background: var(--navy-mid);
+    border-bottom: 1px solid rgba(255,0,0,0.2);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .battle-turn {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 11px;
+    color: var(--gold);
+    letter-spacing: 2px;
+  }
+
+  .market-env {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: rgba(255,56,96,0.15);
+    border: 1px solid rgba(255,56,96,0.3);
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 11px;
+    color: var(--red);
+    font-weight: 700;
+  }
+
+  .battle-field {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .combatant {
+    background: var(--navy-mid);
+    border-radius: 8px;
+    padding: 12px;
+    border: 1px solid rgba(255,255,255,0.07);
+  }
+
+  .combatant.enemy { border-color: rgba(255,56,96,0.3); }
+  .combatant.player-side { border-color: rgba(0,229,255,0.3); }
+
+  .combatant-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 10px;
+  }
+
+  .combatant-icon { font-size: 40px; }
+
+  .combatant-info { flex: 1; }
+  .combatant-name { font-size: 15px; font-weight: 700; margin-bottom: 2px; }
+  .combatant-type { font-size: 10px; color: var(--text-dim); }
+
+  .hp-bar-wrap { margin-top: 4px; }
+  .hp-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    color: var(--text-dim);
+    margin-bottom: 3px;
+  }
+
+  .hp-bar {
+    height: 8px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 4px;
+    overflow: hidden;
+  }
+
+  .hp-fill-enemy {
+    height: 100%;
+    width: 28%;
+    background: linear-gradient(90deg, var(--red), #ff6b6b);
+    border-radius: 4px;
+    transition: width 0.5s;
+  }
+
+  .hp-fill-player {
+    height: 100%;
+    width: 85%;
+    background: linear-gradient(90deg, var(--green), var(--cyan));
+    border-radius: 4px;
+  }
+
+  .combatant-stats-row {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .mini-stat {
+    flex: 1;
+    background: rgba(0,0,0,0.3);
+    border-radius: 4px;
+    padding: 5px;
+    text-align: center;
+  }
+
+  .mini-stat-val { font-size: 13px; font-weight: 700; color: var(--cyan); }
+  .mini-stat-label { font-size: 9px; color: var(--text-dim); }
+
+  .battle-log {
+    margin: 0 12px;
+    padding: 10px 14px;
+    background: rgba(0,0,0,0.4);
+    border-radius: 6px;
+    border-left: 3px solid var(--gold);
+    font-size: 12px;
+    line-height: 1.6;
+    color: var(--text-dim);
+    min-height: 60px;
+  }
+
+  .battle-log span { color: var(--gold); font-weight: 700; }
+  .battle-log .dmg { color: var(--red); }
+  .battle-log .buff { color: var(--green); }
+
+  .action-panel {
+    padding: 12px;
+  }
+
+  .action-title {
+    font-size: 11px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 10px;
+  }
+
+  .action-btns {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
+  .action-btn {
+    padding: 14px 8px;
+    border: 1px solid;
+    border-radius: 6px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+    font-family: 'Noto Sans JP', sans-serif;
+  }
+
+  .action-btn:hover { transform: translateY(-2px); }
+
+  .action-btn.attack {
+    border-color: rgba(255,56,96,0.5);
+    background: rgba(255,56,96,0.1);
+  }
+
+  .action-btn.defend {
+    border-color: rgba(0,229,255,0.5);
+    background: rgba(0,229,255,0.1);
+  }
+
+  .action-btn.invest {
+    border-color: rgba(255,215,0,0.5);
+    background: rgba(255,215,0,0.1);
+  }
+
+  .action-icon { font-size: 24px; margin-bottom: 4px; }
+  .action-name { font-size: 13px; font-weight: 700; margin-bottom: 2px; }
+  .action-desc { font-size: 10px; color: var(--text-dim); line-height: 1.3; }
+
+  .strategy-cards {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+  }
+
+  .strategy-card {
+    flex-shrink: 0;
+    width: 90px;
+    background: var(--navy-light);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 6px;
+    padding: 8px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+
+  .strategy-card:hover { border-color: var(--gold); }
+  .strategy-card-icon { font-size: 20px; margin-bottom: 4px; }
+  .strategy-card-name { font-size: 10px; font-weight: 700; line-height: 1.3; }
+
+  /* ========== ガチャ画面 ========== */
+  #screen-gacha {
+    background: var(--navy);
+    align-items: center;
+  }
+
+  .gacha-header {
+    width: 100%;
+    padding: 14px 20px;
+    background: var(--navy-mid);
+    border-bottom: 1px solid rgba(255,215,0,0.15);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .gacha-main {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    width: 100%;
+  }
+
+  .gacha-banner {
+    width: 100%;
+    max-width: 360px;
+    background: linear-gradient(135deg, rgba(255,215,0,0.15), rgba(0,229,255,0.1));
+    border: 1px solid rgba(255,215,0,0.3);
+    border-radius: 12px;
+    padding: 24px;
+    text-align: center;
+    margin-bottom: 24px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gacha-banner::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: repeating-linear-gradient(
+      45deg,
+      transparent,
+      transparent 10px,
+      rgba(255,215,0,0.03) 10px,
+      rgba(255,215,0,0.03) 20px
+    );
+  }
+
+  .gacha-featured-icon { font-size: 72px; margin-bottom: 8px; }
+  .gacha-featured-label {
+    font-size: 10px;
+    color: var(--gold);
+    letter-spacing: 3px;
+    font-family: 'Orbitron', sans-serif;
+    margin-bottom: 4px;
+  }
+  .gacha-featured-name { font-size: 20px; font-weight: 900; margin-bottom: 4px; }
+  .gacha-featured-desc { font-size: 12px; color: var(--text-dim); }
+
+  .gacha-rate {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 6px;
+    font-size: 11px;
+  }
+
+  .rate-item { text-align: center; }
+  .rate-val { font-weight: 700; font-size: 16px; }
+  .rate-ssr .rate-val { color: #ff9800; }
+  .rate-sr .rate-val { color: var(--cyan); }
+  .rate-r .rate-val { color: var(--green); }
+  .rate-label { color: var(--text-dim); font-size: 10px; }
+
+  .gacha-btns {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    width: 100%;
+    max-width: 360px;
+  }
+
+  .gacha-btn {
+    padding: 16px;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 13px;
+    letter-spacing: 1px;
+    cursor: pointer;
+    font-weight: 700;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .gacha-btn-single {
+    background: var(--navy-light);
+    color: var(--text);
+    border: 1px solid rgba(255,255,255,0.15);
+  }
+
+  .gacha-btn-ten {
+    background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    color: var(--navy);
+    box-shadow: 0 0 20px rgba(255,215,0,0.3);
+  }
+
+  .gacha-btn:hover { transform: translateY(-2px); }
+
+  .gacha-cost {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 13px;
+  }
+
+  /* ========== レイド画面 ========== */
+  #screen-raid {
+    background: var(--navy);
+  }
+
+  .raid-banner {
+    margin: 12px;
+    background: linear-gradient(135deg, rgba(255,56,96,0.2), rgba(139,0,0,0.3));
+    border: 1px solid rgba(255,56,96,0.4);
+    border-radius: 10px;
+    padding: 20px;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .raid-label {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: var(--red);
+    margin-bottom: 8px;
+  }
+
+  .raid-boss-icon { font-size: 64px; margin-bottom: 8px; }
+  .raid-boss-name { font-size: 22px; font-weight: 900; margin-bottom: 4px; }
+  .raid-boss-type { font-size: 12px; color: var(--text-dim); margin-bottom: 16px; }
+
+  .raid-hp-bar {
+    height: 12px;
+    background: rgba(255,255,255,0.1);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-bottom: 6px;
+  }
+
+  .raid-hp-fill {
+    height: 100%;
+    width: 42%;
+    background: linear-gradient(90deg, var(--red), #ff6b6b);
+    border-radius: 6px;
+  }
+
+  .raid-hp-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-dim);
+  }
+
+  .raid-timer {
+    margin: 0 12px 12px;
+    padding: 12px 16px;
+    background: var(--navy-mid);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .raid-timer-label { font-size: 11px; color: var(--text-dim); }
+  .raid-timer-val {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+    color: var(--red);
+    font-weight: 700;
+    letter-spacing: 2px;
+  }
+
+  .raid-ranking {
+    margin: 0 12px 12px;
+    background: var(--navy-mid);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .raid-ranking-header {
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+    font-size: 12px;
+    color: var(--text-dim);
+    font-family: 'Orbitron', sans-serif;
+    letter-spacing: 1px;
+  }
+
+  .raid-rank-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 14px;
+    border-bottom: 1px solid rgba(255,255,255,0.03);
+  }
+
+  .raid-rank-item.me { background: rgba(255,215,0,0.08); }
+
+  .rank-num {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    width: 24px;
+    text-align: center;
+  }
+
+  .rank-num.gold { color: var(--gold); }
+  .rank-num.silver { color: #aaa; }
+  .rank-num.bronze { color: #cd7f32; }
+
+  .rank-avatar { font-size: 24px; }
+  .rank-name { flex: 1; font-size: 13px; font-weight: 700; }
+  .rank-dmg { font-size: 13px; color: var(--red); font-weight: 700; font-family: 'Orbitron', sans-serif; }
+
+  .raid-attack-btn {
+    margin: 0 12px 16px;
+    width: calc(100% - 24px);
+    padding: 18px;
+    background: linear-gradient(135deg, var(--red), #c62828);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-family: 'Orbitron', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    cursor: pointer;
+    box-shadow: 0 0 20px rgba(255,56,96,0.4);
+    transition: all 0.2s;
+  }
+
+  .raid-attack-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 0 30px rgba(255,56,96,0.6);
+  }
+
+  /* アニメーション */
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.6; }
+  }
+
+  .pulse { animation: pulse 2s infinite; }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .screen.active > * {
+    animation: fadeIn 0.3s ease;
+  }
+
+  /* スクロールバー */
+  ::-webkit-scrollbar { width: 4px; height: 4px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: rgba(255,215,0,0.3); border-radius: 2px; }
+</style>
+</head>
+<body>
+
+<!-- ナビゲーション -->
+<div class="nav">
+  <span style="font-family:'Orbitron',sans-serif;font-size:11px;color:var(--gold);letter-spacing:2px;margin-right:8px;line-height:28px;">SCREEN:</span>
+  <button class="nav-btn active" onclick="showScreen('title')">① タイトル</button>
+  <button class="nav-btn" onclick="showScreen('home')">② ホーム</button>
+  <button class="nav-btn" onclick="showScreen('deck')">③ デッキ編成</button>
+  <button class="nav-btn" onclick="showScreen('battle')">④ バトル</button>
+  <button class="nav-btn" onclick="showScreen('gacha')">⑤ ガチャ</button>
+  <button class="nav-btn" onclick="showScreen('raid')">⑥ レイド</button>
+</div>
+
+<div class="screen-container">
+
+  <!-- ① タイトル画面 -->
+  <div class="screen active" id="screen-title">
+    <div class="title-bg"></div>
+    <div class="title-content">
+      <div class="title-sub">CORPORATE BATTLE GAME</div>
+      <div class="title-main">MARKET<br>LEGENDS</div>
+      <div class="title-tagline">企業で戦え、市場を制せ</div>
+      <button class="title-btn title-btn-primary" onclick="showScreen('home')">START GAME</button>
+      <button class="title-btn title-btn-secondary">データ引き継ぎ</button>
+    </div>
+    <div class="title-version">ver 0.1.0 prototype</div>
+  </div>
+
+  <!-- ② ホーム画面 -->
+  <div class="screen" id="screen-home">
+    <div class="home-header">
+      <div class="home-logo">MARKET LEGENDS</div>
+      <div class="home-resources">
+        <div class="resource">
+          <span class="resource-icon">💎</span>
+          <span class="resource-val">1,240</span>
+        </div>
+        <div class="resource">
+          <span class="resource-icon">⚡</span>
+          <span class="resource-val">48/50</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="home-player">
+      <div class="player-avatar">👤</div>
+      <div class="player-info">
+        <div class="player-name">プレイヤー</div>
+        <div class="player-rank">RANK 12 ／ ANALYST</div>
+        <div class="player-exp-bar">
+          <div class="player-exp-fill"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="event-banner">
+      <div>
+        <div class="event-label">⚡ RAID EVENT</div>
+        <div class="event-title">自動車業界の巨人 出現中！</div>
+        <div class="event-time">残り 47:23:11</div>
+      </div>
+      <div class="event-badge pulse">参加する</div>
+    </div>
+
+    <div class="home-menu">
+      <div class="menu-card story" onclick="showScreen('battle')">
+        <div class="menu-icon">📖</div>
+        <div class="menu-name">ストーリー</div>
+        <div class="menu-desc">市場学園を攻略しよう</div>
+      </div>
+      <div class="menu-card raid" onclick="showScreen('raid')">
+        <div class="menu-icon">⚔️</div>
+        <div class="menu-name">レイド</div>
+        <div class="menu-desc">みんなで巨人に挑む</div>
+        <div class="menu-new">NEW</div>
+      </div>
+      <div class="menu-card gacha" onclick="showScreen('gacha')">
+        <div class="menu-icon">🎴</div>
+        <div class="menu-name">ガチャ</div>
+        <div class="menu-desc">企業カードを集めよう</div>
+      </div>
+      <div class="menu-card deck" onclick="showScreen('deck')">
+        <div class="menu-icon">🗂️</div>
+        <div class="menu-name">デッキ編成</div>
+        <div class="menu-desc">最強の布陣を組め</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ③ デッキ編成画面 -->
+  <div class="screen" id="screen-deck">
+    <div class="page-header">
+      <button class="back-btn" onclick="showScreen('home')">← 戻る</button>
+      <div class="page-title">DECK BUILD</div>
+    </div>
+
+    <div class="deck-slots">
+      <div class="deck-slot filled">
+        <div class="deck-slot-rarity rarity-ssr">SSR</div>
+        <div class="deck-slot-icon">🏭</div>
+        <div class="deck-slot-name">東精密工業</div>
+        <div class="deck-slot-cost">850</div>
+      </div>
+      <div class="deck-slot filled">
+        <div class="deck-slot-rarity rarity-sr">SR</div>
+        <div class="deck-slot-icon">💻</div>
+        <div class="deck-slot-name">蒼天テクノ</div>
+        <div class="deck-slot-cost">620</div>
+      </div>
+      <div class="deck-slot filled">
+        <div class="deck-slot-rarity rarity-r">R</div>
+        <div class="deck-slot-icon">🏦</div>
+        <div class="deck-slot-name">大和フィナンシャル</div>
+        <div class="deck-slot-cost">410</div>
+      </div>
+      <div class="deck-slot">
+        <div style="font-size:24px;margin-bottom:4px;">＋</div>
+        <div>追加</div>
+      </div>
+      <div class="deck-slot">
+        <div style="font-size:24px;margin-bottom:4px;">＋</div>
+        <div>追加</div>
+      </div>
+    </div>
+
+    <div class="cost-meter">
+      <span class="cost-label">コスト</span>
+      <div class="cost-bar"><div class="cost-fill"></div></div>
+      <span class="cost-val">1880 / 2600</span>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-chip active">すべて</button>
+      <button class="filter-chip">製造業</button>
+      <button class="filter-chip">IT</button>
+      <button class="filter-chip">金融</button>
+      <button class="filter-chip">小売</button>
+      <button class="filter-chip">SSR</button>
+    </div>
+
+    <div class="card-grid">
+      <div class="card-item selected">
+        <div class="card-item-icon">🏭</div>
+        <div class="card-item-name">東精密工業</div>
+        <div class="card-item-type">製造業 / SSR</div>
+        <div class="card-stats">
+          <div class="stat"><div class="stat-val">820</div><div class="stat-label">HP</div></div>
+          <div class="stat"><div class="stat-val">310</div><div class="stat-label">攻撃</div></div>
+          <div class="stat"><div class="stat-val">480</div><div class="stat-label">防御</div></div>
+        </div>
+      </div>
+      <div class="card-item selected">
+        <div class="card-item-icon">💻</div>
+        <div class="card-item-name">蒼天テクノ</div>
+        <div class="card-item-type">IT / SR</div>
+        <div class="card-stats">
+          <div class="stat"><div class="stat-val">560</div><div class="stat-label">HP</div></div>
+          <div class="stat"><div class="stat-val">620</div><div class="stat-label">攻撃</div></div>
+          <div class="stat"><div class="stat-val">190</div><div class="stat-label">防御</div></div>
+        </div>
+      </div>
+      <div class="card-item selected">
+        <div class="card-item-icon">🏦</div>
+        <div class="card-item-name">大和フィナンシャル</div>
+        <div class="card-item-type">金融 / R</div>
+        <div class="card-stats">
+          <div class="stat"><div class="stat-val">950</div><div class="stat-label">HP</div></div>
+          <div class="stat"><div class="stat-val">280</div><div class="stat-label">攻撃</div></div>
+          <div class="stat"><div class="stat-val">350</div><div class="stat-label">防御</div></div>
+        </div>
+      </div>
+      <div class="card-item">
+        <div class="card-item-icon">🛢️</div>
+        <div class="card-item-name">北海エネルギー</div>
+        <div class="card-item-type">エネルギー / SR</div>
+        <div class="card-stats">
+          <div class="stat"><div class="stat-val">740</div><div class="stat-label">HP</div></div>
+          <div class="stat"><div class="stat-val">390</div><div class="stat-label">攻撃</div></div>
+          <div class="stat"><div class="stat-val">310</div><div class="stat-label">防御</div></div>
+        </div>
+      </div>
+      <div class="card-item">
+        <div class="card-item-icon">🏪</div>
+        <div class="card-item-name">東都リテール</div>
+        <div class="card-item-type">小売 / R</div>
+        <div class="card-stats">
+          <div class="stat"><div class="stat-val">680</div><div class="stat-label">HP</div></div>
+          <div class="stat"><div class="stat-val">220</div><div class="stat-label">攻撃</div></div>
+          <div class="stat"><div class="stat-val">280</div><div class="stat-label">防御</div></div>
+        </div>
+      </div>
+      <div class="card-item">
+        <div class="card-item-icon">💊</div>
+        <div class="card-item-name">北陸製薬</div>
+        <div class="card-item-type">医薬品 / R</div>
+        <div class="card-stats">
+          <div class="stat"><div class="stat-val">590</div><div class="stat-label">HP</div></div>
+          <div class="stat"><div class="stat-val">340</div><div class="stat-label">攻撃</div></div>
+          <div class="stat"><div class="stat-val">420</div><div class="stat-label">防御</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ④ バトル画面 -->
+  <div class="screen" id="screen-battle">
+    <div class="battle-header">
+      <button class="back-btn" onclick="showScreen('home')">← 退却</button>
+      <div class="battle-turn">TURN 3</div>
+      <div class="market-env">📉 金利上昇局面</div>
+    </div>
+
+    <div class="battle-field">
+      <div class="combatant enemy">
+        <div class="combatant-header">
+          <div class="combatant-icon">🏦</div>
+          <div class="combatant-info">
+            <div class="combatant-name">大和フィナンシャル</div>
+            <div class="combatant-type">金融業 / SSR ／ ENEMY</div>
+            <div class="hp-bar-wrap">
+              <div class="hp-label"><span>HP</span><span style="color:var(--red)">150 / 950</span></div>
+              <div class="hp-bar"><div class="hp-fill-enemy"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="combatant-stats-row">
+          <div class="mini-stat"><div class="mini-stat-val">280</div><div class="mini-stat-label">攻撃</div></div>
+          <div class="mini-stat"><div class="mini-stat-val">350</div><div class="mini-stat-label">防御</div></div>
+          <div class="mini-stat"><div class="mini-stat-val" style="color:var(--red)">0</div><div class="mini-stat-label">信用</div></div>
+          <div class="mini-stat"><div class="mini-stat-val">瀕死</div><div class="mini-stat-label">状態</div></div>
+        </div>
+      </div>
+
+      <div class="combatant player-side">
+        <div class="combatant-header">
+          <div class="combatant-icon">💻</div>
+          <div class="combatant-info">
+            <div class="combatant-name">蒼天テクノロジー</div>
+            <div class="combatant-type">IT業 / SSR ／ PLAYER</div>
+            <div class="hp-bar-wrap">
+              <div class="hp-label"><span>HP</span><span style="color:var(--green)">434 / 560</span></div>
+              <div class="hp-bar"><div class="hp-fill-player"></div></div>
+            </div>
+          </div>
+        </div>
+        <div class="combatant-stats-row">
+          <div class="mini-stat"><div class="mini-stat-val">620</div><div class="mini-stat-label">攻撃</div></div>
+          <div class="mini-stat"><div class="mini-stat-val">190</div><div class="mini-stat-label">防御</div></div>
+          <div class="mini-stat"><div class="mini-stat-val" style="color:var(--gold)">580</div><div class="mini-stat-label">信用</div></div>
+          <div class="mini-stat"><div class="mini-stat-val" style="color:var(--cyan)">+成長</div><div class="mini-stat-label">状態</div></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="battle-log">
+      <span>蒼天テクノロジー</span>がM&Aを発動！<br>
+      敵の信用<span>580</span>を強制吸収！<br>
+      <span class="buff">→ 信用リソース獲得！大技が使用可能に</span>
+    </div>
+
+    <div class="action-panel">
+      <div class="action-title">ACTION SELECT</div>
+      <div class="action-btns">
+        <div class="action-btn attack">
+          <div class="action-icon">⚔️</div>
+          <div class="action-name">攻勢</div>
+          <div class="action-desc">資金を使い<br>攻撃する</div>
+        </div>
+        <div class="action-btn defend">
+          <div class="action-icon">🛡️</div>
+          <div class="action-name">守勢</div>
+          <div class="action-desc">信用を使い<br>防御・回復</div>
+        </div>
+        <div class="action-btn invest">
+          <div class="action-icon">📈</div>
+          <div class="action-name">投資</div>
+          <div class="action-desc">次ターン<br>大きく強化</div>
+        </div>
+      </div>
+      <div class="strategy-cards">
+        <div class="strategy-card">
+          <div class="strategy-card-icon">🤝</div>
+          <div class="strategy-card-name">M&A</div>
+        </div>
+        <div class="strategy-card">
+          <div class="strategy-card-icon">✂️</div>
+          <div class="strategy-card-name">コスト削減</div>
+        </div>
+        <div class="strategy-card">
+          <div class="strategy-card-icon">🏗️</div>
+          <div class="strategy-card-name">新規事業</div>
+        </div>
+        <div class="strategy-card">
+          <div class="strategy-card-icon">📊</div>
+          <div class="strategy-card-name">粉飾決算</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑤ ガチャ画面 -->
+  <div class="screen" id="screen-gacha">
+    <div class="gacha-header">
+      <button class="back-btn" onclick="showScreen('home')">← 戻る</button>
+      <div class="page-title">GACHA</div>
+    </div>
+
+    <div class="gacha-main">
+      <div class="gacha-banner">
+        <div class="gacha-featured-label">PICKUP SSR</div>
+        <div class="gacha-featured-icon">🏭</div>
+        <div class="gacha-featured-name">東精密工業</div>
+        <div class="gacha-featured-desc">製造業最高峰・利益率28%の超高収益カード</div>
+      </div>
+
+      <div class="gacha-rate">
+        <div class="rate-item rate-ssr">
+          <div class="rate-val">3%</div>
+          <div class="rate-label">SSR</div>
+        </div>
+        <div class="rate-item rate-sr">
+          <div class="rate-val">17%</div>
+          <div class="rate-label">SR</div>
+        </div>
+        <div class="rate-item rate-r">
+          <div class="rate-val">80%</div>
+          <div class="rate-label">R以下</div>
+        </div>
+      </div>
+
+      <div style="font-size:11px;color:var(--text-dim);margin-bottom:20px;">
+        💎 次のSSR確定まで <span style="color:var(--gold);font-weight:700;">67</span> 回
+      </div>
+
+      <div class="gacha-btns">
+        <button class="gacha-btn gacha-btn-single">
+          <span>シングルガチャ</span>
+          <span class="gacha-cost">💎 150</span>
+        </button>
+        <button class="gacha-btn gacha-btn-ten">
+          <span>10連ガチャ</span>
+          <span class="gacha-cost">💎 1,350</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ⑥ レイド画面 -->
+  <div class="screen" id="screen-raid">
+    <div class="page-header">
+      <button class="back-btn" onclick="showScreen('home')">← 戻る</button>
+      <div class="page-title" style="color:var(--red);">RAID BATTLE</div>
+    </div>
+
+    <div class="raid-banner">
+      <div class="raid-label">⚔️ INDUSTRY GIANT</div>
+      <div class="raid-boss-icon">🚗</div>
+      <div class="raid-boss-name">自動車業界の巨人</div>
+      <div class="raid-boss-type">製造業 / LEGENDARY BOSS</div>
+      <div class="raid-hp-bar"><div class="raid-hp-fill"></div></div>
+      <div class="raid-hp-label">
+        <span>残りHP</span>
+        <span style="color:var(--red);font-weight:700;">4,200,000 / 10,000,000</span>
+      </div>
+    </div>
+
+    <div class="raid-timer">
+      <div class="raid-timer-label">⏰ 討伐終了まで</div>
+      <div class="raid-timer-val pulse">47:23:11</div>
+    </div>
+
+    <div style="padding:0 12px 8px;font-size:11px;color:var(--text-dim);font-family:'Orbitron',sans-serif;letter-spacing:1px;">
+      RANKING TOP 5
+    </div>
+
+    <div class="raid-ranking">
+      <div class="raid-rank-item">
+        <div class="rank-num gold">1</div>
+        <div class="rank-avatar">👑</div>
+        <div class="rank-name">市場の覇者</div>
+        <div class="rank-dmg">2,840,000</div>
+      </div>
+      <div class="raid-rank-item">
+        <div class="rank-num silver">2</div>
+        <div class="rank-avatar">🦅</div>
+        <div class="rank-name">株式鷹</div>
+        <div class="rank-dmg">1,920,000</div>
+      </div>
+      <div class="raid-rank-item">
+        <div class="rank-num bronze">3</div>
+        <div class="rank-avatar">🐯</div>
+        <div class="rank-name">経済の虎</div>
+        <div class="rank-dmg">1,540,000</div>
+      </div>
+      <div class="raid-rank-item">
+        <div class="rank-num" style="color:var(--text-dim)">4</div>
+        <div class="rank-avatar">🤖</div>
+        <div class="rank-name">AI投資家</div>
+        <div class="rank-dmg">980,000</div>
+      </div>
+      <div class="raid-rank-item me">
+        <div class="rank-num" style="color:var(--cyan)">12</div>
+        <div class="rank-avatar">👤</div>
+        <div class="rank-name">プレイヤー <span style="color:var(--cyan);font-size:10px;">（あなた）</span></div>
+        <div class="rank-dmg">320,000</div>
+      </div>
+    </div>
+
+    <div style="padding:8px 12px;font-size:11px;color:var(--text-dim);text-align:center;">
+      本日の残り攻撃回数：<span style="color:var(--gold);font-weight:700;">2 / 3</span>
+    </div>
+
+    <button class="raid-attack-btn" onclick="showScreen('battle')">⚔️ バトルに参加する</button>
+  </div>
+
+</div>
+
+<script>
+function showScreen(name) {
+  document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('screen-' + name).classList.add('active');
+  const labels = { title:'① タイトル', home:'② ホーム', deck:'③ デッキ編成', battle:'④ バトル', gacha:'⑤ ガチャ', raid:'⑥ レイド' };
+  document.querySelectorAll('.nav-btn').forEach(b => {
+    if (b.textContent === labels[name]) b.classList.add('active');
+  });
+}
+</script>
+</body>
+</html>

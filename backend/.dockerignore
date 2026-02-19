@@ -1,0 +1,6 @@
+.git
+.gitignore
+Dockerfile
+server.out.log
+server.err.log
+*.log

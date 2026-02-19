@@ -1,0 +1,74 @@
+[
+  {
+    "id": "6954",
+    "name": "Toseimitsu",
+    "industry": "manufacturing",
+    "rarity": "SSR",
+    "icon": "🏭",
+    "description": "High margin manufacturing model card.",
+    "skills": ["cost_reduction", "new_business"],
+    "params": {
+      "hp": 820,
+      "attack": 310,
+      "defense": 480,
+      "credit": 290,
+      "speed": 180
+    },
+    "financial": {
+      "operating_margin": 0.28,
+      "equity_ratio": 0.85,
+      "revenue_growth": 0.06,
+      "debt_ratio": 0.15,
+      "employees": 8200,
+      "market_cap": 850
+    }
+  },
+  {
+    "id": "9984",
+    "name": "Soten Tech",
+    "industry": "it",
+    "rarity": "SSR",
+    "icon": "💻",
+    "description": "High attack growth model card.",
+    "skills": ["new_business", "ma"],
+    "params": {
+      "hp": 560,
+      "attack": 620,
+      "defense": 190,
+      "credit": 140,
+      "speed": 380
+    },
+    "financial": {
+      "operating_margin": 0.18,
+      "equity_ratio": 0.28,
+      "revenue_growth": 3.4,
+      "debt_ratio": 0.72,
+      "employees": 1200,
+      "market_cap": 620
+    }
+  },
+  {
+    "id": "7203",
+    "name": "Yamato Financial",
+    "industry": "finance",
+    "rarity": "SR",
+    "icon": "🏦",
+    "description": "High credit finance model card.",
+    "skills": ["ma", "cost_reduction"],
+    "params": {
+      "hp": 950,
+      "attack": 280,
+      "defense": 350,
+      "credit": 580,
+      "speed": 120
+    },
+    "financial": {
+      "operating_margin": 0.09,
+      "equity_ratio": 0.32,
+      "revenue_growth": 0.02,
+      "debt_ratio": 0.62,
+      "employees": 5000,
+      "market_cap": 540
+    }
+  }
+]
